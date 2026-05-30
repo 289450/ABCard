@@ -16,14 +16,16 @@
     "country": "US",
     "currency": "USD",
     "address_line1": "123 Main St",
-    "address_state": "CA"
+    "address_city": "Los Angeles",
+    "address_state": "CA",
+    "postal_code": "90001"
   },
   "team_plan": {
     "plan_name": "chatgptteamplan",
     "workspace_name": "MyWorkspace",
     "price_interval": "month",
     "seat_quantity": 5,
-    "promo_campaign_id": "team1dollar"
+    "promo_campaign_id": "team-1-month-free"
   },
   "captcha": {
     "api_url": "https://api.yescaptcha.com",

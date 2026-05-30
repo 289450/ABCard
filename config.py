@@ -68,6 +68,8 @@ class Config:
     device_id: Optional[str] = None
     # Stripe
     stripe_build_hash: str = "f197c9c0f0"
+    # 兑换码系统开关 (默认关闭)
+    code_system_enabled: bool = False
 
     @classmethod
     def from_file(cls, path: str) -> "Config":
@@ -90,6 +92,7 @@ class Config:
         cfg.access_token = data.get("access_token")
         cfg.device_id = data.get("device_id")
         cfg.stripe_build_hash = data.get("stripe_build_hash", cfg.stripe_build_hash)
+        cfg.code_system_enabled = bool(data.get("code_system_enabled", False))
         return cfg
 
     def to_dict(self) -> dict:
@@ -104,4 +107,5 @@ class Config:
             "access_token": self.access_token,
             "device_id": self.device_id,
             "stripe_build_hash": self.stripe_build_hash,
+            "code_system_enabled": self.code_system_enabled,
         }

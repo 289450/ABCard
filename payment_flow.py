@@ -151,9 +151,9 @@ class PaymentFlow:
 
         data = resp.json()
         logger.info(f"Checkout 返回字段: {list(data.keys())}")
-        logger.debug(f"Checkout 返回内容: {json.dumps(data, ensure_ascii=False)[:2000]}")
+        logger.debug(f"Checkout 返回字段名: {list(data.keys())}")
         if data.get("client_secret"):
-            logger.info(f"client_secret: {data['client_secret'][:40]}...")
+            logger.info("client_secret: [REDACTED]")
 
         # 保存 checkout_url 和 publishable_key
         self.checkout_url = data.get("url", "") or data.get("checkout_url", "")

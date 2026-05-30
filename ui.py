@@ -619,7 +619,8 @@ if account_source == "选择已有账号":
             cred_access_token = _sel_data.get("access_token", "")
             cred_device_id = _sel_data.get("device_id", "")
             with st.expander("查看凭证详情", expanded=False):
-                st.json({k: (v[:40] + "..." if isinstance(v, str) and len(v) > 50 else v) for k, v in _sel_data.items()})
+                _sensitive_keys = {"session_token", "access_token", "refresh_token", "id_token", "password"}
+                st.json({k: (f"{v[:8]}...{v[-4:]}" if isinstance(v, str) and len(v) > 16 and k in _sensitive_keys else v) for k, v in _sel_data.items()})
         else:
             st.warning("未找到有效的凭证")
     else:
@@ -1176,7 +1177,9 @@ with tab_run:
             cols[3].metric("状态", "成功" if r.get("success") else "失败")
             if r.get("confirm_response"):
                 with st.expander("Stripe 原始响应", expanded=False):
-                    st.json(r["confirm_response"])
+                    _safe_resp = {k: v for k, v in r["confirm_response"].items()
+                                  if k not in ("client_secret", "session_token", "access_token")} if isinstance(r["confirm_response"], dict) else r["confirm_response"]
+                    st.json(_safe_resp)
             pull_captured_logs()
             if st.session_state.log_buffer:
                 with st.expander("日志", expanded=False):
@@ -1224,9 +1227,13 @@ with tab_accounts:
             _data = acct["_data"]
             with st.expander(f"{acct['email']}  {'✅' if acct['status'] == 'success' else '❌'}", expanded=False):
                 if _data.get("access_token"):
+                    def _mask_token(t: str) -> str:
+                        if not t or len(t) <= 16:
+                            return "***"
+                        return f"{t[:8]}...{t[-4:]}"
                     st.code(
-                        f"access_token: {_data.get('access_token', 'N/A')}\n"
-                        f"session_token: {_data.get('session_token', 'N/A')}\n"
+                        f"access_token: {_mask_token(_data.get('access_token', ''))}\n"
+                        f"session_token: {_mask_token(_data.get('session_token', ''))}\n"
                         f"device_id: {_data.get('device_id', 'N/A')}",
                         language="yaml",
                     )

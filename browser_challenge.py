@@ -87,7 +87,7 @@ class BrowserChallengeSolver:
                 "args": [
                     "--disable-blink-features=AutomationControlled",
                     "--no-sandbox",
-                    "--disable-web-security",
+                    # "--disable-web-security",  # removed: weakens same-origin policy
                     "--disable-infobars",
                     "--window-size=1280,800",
                     "--disable-dev-shm-usage",
@@ -472,7 +472,7 @@ class BrowserChallengeSolver:
                 "args": [
                     "--disable-blink-features=AutomationControlled",
                     "--no-sandbox",
-                    "--disable-web-security",  # 允许跨域 (虚拟HTTPS页面加载Stripe.js)
+                    # "--disable-web-security",  # removed: weakens same-origin policy  # 允许跨域 (虚拟HTTPS页面加载Stripe.js)
                     "--disable-infobars",
                     "--window-size=1280,800",
                 ],

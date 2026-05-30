@@ -1356,8 +1356,7 @@ class BrowserPayment:
 
                 # 诊断: 检查 session_token
                 _st_len = len(session_token) if session_token else 0
-                _st_preview = f"{session_token[:20]}...{session_token[-10:]}" if _st_len > 30 else session_token
-                logger.info(f"[Checkout] session_token: len={_st_len}, preview={_st_preview}")
+                logger.info(f"[Checkout] session_token: len={_st_len}, present={'yes' if _st_len else 'no'}")
                 logger.info(f"[Checkout] device_id: {device_id[:20] if device_id else 'NONE'}")
                 logger.info(f"[Checkout] proxy: {self.proxy or 'NONE'}")
 

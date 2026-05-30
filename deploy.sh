@@ -123,7 +123,7 @@ Environment=DISPLAY=:99
 Environment=PYTHONUNBUFFERED=1
 ExecStart=$APP_DIR/venv/bin/streamlit run ui.py \\
     --server.port=$STREAMLIT_PORT \\
-    --server.address=0.0.0.0 \\
+    --server.address=127.0.0.1 \\
     --server.headless=true \\
     --server.maxUploadSize=5 \\
     --browser.gatherUsageStats=false

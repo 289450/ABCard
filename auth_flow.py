@@ -152,7 +152,7 @@ class AuthFlow:
         if not csrf:
             raise RuntimeError("CSRF Token 获取失败")
         self.result.csrf_token = csrf
-        logger.info(f"CSRF Token: {csrf[:20]}...")
+        logger.info("CSRF Token: [REDACTED]")
         return csrf
 
     # ── Step 3: 获取 auth URL ──

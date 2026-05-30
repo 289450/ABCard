@@ -114,28 +114,27 @@ class ResultStore:
         return path
 
     def append_credentials_csv(self, auth_dict: dict):
-        """追加凭证到 CSV (accounts.csv) - token 仅保存前 50 字符 + 后 20 字符"""
+        """追加凭证到 CSV (accounts.csv) - tokens masked to first 8 + last 4 chars"""
         csv_path = os.path.join(self.output_dir, "accounts.csv")
         file_exists = os.path.exists(csv_path)
 
-        def _truncate(val: str, head: int = 50, tail: int = 20) -> str:
-            if len(val) <= head + tail + 5:
-                return val
-            return f"{val[:head]}...{val[-tail:]}"
+        def _mask(val: str) -> str:
+            if not val or len(val) <= 16:
+                return "***"
+            return f"{val[:8]}...{val[-4:]}"
 
         with open(csv_path, "a", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
             if not file_exists:
                 writer.writerow([
-                    "timestamp", "email", "password",
+                    "timestamp", "email",
                     "session_token", "access_token", "device_id",
                 ])
             writer.writerow([
                 datetime.now().isoformat(),
                 auth_dict.get("email", ""),
-                auth_dict.get("password", ""),
-                _truncate(auth_dict.get("session_token", "")),
-                _truncate(auth_dict.get("access_token", "")),
+                _mask(auth_dict.get("session_token", "")),
+                _mask(auth_dict.get("access_token", "")),
                 auth_dict.get("device_id", ""),
             ])
         return csv_path
